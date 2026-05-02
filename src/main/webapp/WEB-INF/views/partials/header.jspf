@@ -1,0 +1,54 @@
+<%@ page import="com.parking.model.User" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="com.parking.model.User" %>
+<%
+    User loginUser = (User) session.getAttribute("loginUser");
+    String cp = request.getContextPath();
+    String uri = request.getRequestURI();
+    String flashType = (String) session.getAttribute("flashType");
+    String flashMessage = (String) session.getAttribute("flashMessage");
+    session.removeAttribute("flashType");
+    session.removeAttribute("flashMessage");
+%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= request.getAttribute("pageTitle") == null ? "停车场管理系统" : request.getAttribute("pageTitle") %></title>
+    <link rel="stylesheet" href="<%= cp %>/assets/css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">P</div>
+            <div>
+                <div class="brand-title">停车场管理系统</div>
+                <div class="brand-subtitle">Parking Operations</div>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="<%= uri.contains("/dashboard") ? "active" : "" %>" href="<%= cp %>/dashboard">首页看板</a>
+            <a class="<%= uri.contains("/spaces") ? "active" : "" %>" href="<%= cp %>/spaces">车位管理</a>
+            <a class="<%= uri.contains("/vehicles") ? "active" : "" %>" href="<%= cp %>/vehicles">车辆管理</a>
+            <a class="<%= uri.contains("/billing") ? "active" : "" %>" href="<%= cp %>/billing">停车收费</a>
+            <a class="<%= uri.contains("/users") ? "active" : "" %>" href="<%= cp %>/users">用户管理</a>
+            <a class="<%= uri.contains("/password") ? "active" : "" %>" href="<%= cp %>/password">修改密码</a>
+        </nav>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <h1><%= request.getAttribute("pageTitle") == null ? "停车场管理系统" : request.getAttribute("pageTitle") %></h1>
+            <div class="user-box">
+                <span><%= loginUser == null ? "" : loginUser.getRealName() %></span>
+                <a class="btn link" href="<%= cp %>/logout">退出系统</a>
+            </div>
+        </header>
+        <section class="content">
+            <% if (flashMessage != null) { %>
+                <div class="alert <%= "error".equals(flashType) ? "error" : "" %>"><%= flashMessage %></div>
+            <% } %>
+            <% if (request.getAttribute("pageError") != null) { %>
+                <div class="alert error"><%= request.getAttribute("pageError") %></div>
+            <% } %>

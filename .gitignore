@@ -1,0 +1,17 @@
+﻿# IDE
+.idea/
+*.iml
+
+# Maven
+.m2/
+target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Env
+.env
