@@ -57,3 +57,29 @@ https://github.com/grape-dpt/parking-grape.git
 ```
 
 推送到 GitHub 时可能需要登录 GitHub 或使用 Personal Access Token。
+
+## Documentation Map
+
+- `README.md` —— 项目概述、功能、快速启动、路由表、收费标准、FAQ
+- `AGENTS.md` —— 本文件（面向 AI 协作者）
+- `CHANGELOG.md` —— 版本变更记录
+- `docs/database.md` —— 数据库完整设计（ER 图、表定义、计费逻辑、车位状态机）
+- `docs/deployment.md` —— 部署指南（环境要求、开发/生产部署、排查表）
+- `课程设计报告输出/课程设计报告.md` —— 课程设计完整报告
+
+## Coding Conventions
+
+- **POST 分发**：Servlet 的 `doPost()` 通过 `action` 参数分发业务操作（如 `action=create`、`action=allocate`），不新增独立 Servlet
+- **Flash 消息**：使用 `BaseServlet.flash(request, type, message)` 存入 session（flashType / flashMessage），由 `header.jspf` 消费后自动清除
+- **页面标题**：通过 `request.setAttribute("pageTitle", "...")` 传递给 header.jspf
+- **确认对话框**：HTML 元素添加 `data-confirm` 属性，`app.js` 自动拦截并弹出 `confirm()` 对话框
+- **自动大写**：表单输入框添加 `data-uppercase` 属性，`app.js` 自动转换输入为大写（用于车牌号）
+- **所有 Servlet 必须继承 `BaseServlet`**，不要直接继承 `HttpServlet`
+
+## Key Design Decisions
+
+- **无连接池**：每次请求通过 `DriverManager.getConnection()` 获取连接（简单，适合课程设计规模）
+- **无事务管理**：每个 DAO 方法自行获取和释放连接，无跨表事务
+- **密码哈希无盐**：SHA-256 直接哈希，未加盐（课程设计级别，生产环境需加盐或使用 bcrypt）
+- **前端无框架**：纯 JSP + jQuery-free Vanilla JavaScript，所有交互通过表单提交
+- **单角色系统**：users 表有 role 字段（ADMIN），但实际未做角色区分，所有认证用户权限一致
